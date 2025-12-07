@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 Temperature & Humidity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+    h1 { color: #00d2ff; }
+  </style>
+</head>
+<body>
+
+<h1>ESP32 Monitoring Dashboard</h1>
+
+<div class="card">
+  <h2>🌡 Temperature</h2>
+  <p id="temp">-- °C</p>
+</div>
+
+<div class="card">
+  <h2>💧 Humidity</h2>
+  <p id="hum">-- %</p>
+</div>
+
+<script>
+const FIREBASE_URL =
+  "https://monitoring-temp-and-hum-281ec-default-rtdb.firebaseio.com/sensor.json";
+
+function fetchData() {
+  fetch(FIREBASE_URL)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("temp").innerText =
+        data.temperature + " °C";
+      document.getElementById("hum").innerText =
+        data.humidity + " %";
+    })
+    .catch(err => console.log(err));
+}
+
+setInterval(fetchData, 5000);
+fetchData();
+</script>
+
+</body>
+</html>
